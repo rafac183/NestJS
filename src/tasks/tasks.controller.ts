@@ -1,4 +1,4 @@
-import { Body, Controller, Delete, Get, Patch, Post, Query } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Param, Patch, Post, Query } from '@nestjs/common';
 import { TasksService } from './tasks.service';
 
 @Controller('/tasks')
@@ -12,6 +12,11 @@ export class TasksController {
     getAllTasks(@Query() query: any){
         console.log(query)
         return this.tasksService.getTasks();
+    }
+    @Get('/:id')
+    getTasks(@Param('id') id:string){
+        console.log(id)
+        return this.tasksService.getTask(parseInt(id));
     }
     @Post()
     createTasks(@Body() task: any){
