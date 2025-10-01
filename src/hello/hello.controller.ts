@@ -1,4 +1,13 @@
-import { Controller } from '@nestjs/common';
+import { Controller, Get, Req, Res } from '@nestjs/common';
+import type { Request, Response } from 'express';
 
-@Controller('hello')
-export class HelloController {}
+@Controller()
+export class HelloController {
+    @Get('/hello')
+    index(@Req() request: Request, @Res() response: Response){
+        console.log(request.url)
+        response.status(400).json({
+            message: 'Hello Word',
+        });
+    }
+}

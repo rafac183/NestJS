@@ -4,7 +4,6 @@ import { ProyectsModule } from './proyects/proyects.module';
 import { AuthModule } from './auth/auth.module';
 import { UsersModule } from './users/users.module';
 import { HelloController } from './hello/hello.controller';
-import { HelloController } from './hello/hello.controller';
 
 @Module({
   imports: [TasksModule, ProyectsModule, AuthModule, UsersModule],
