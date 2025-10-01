@@ -7,15 +7,15 @@ export interface User {
 
 @Injectable({})
 export class TasksService {
-    getTasks(): User{
-        return {
-            name: 'Jonh',
-            age: 20
-        }
+    private tasks:any = []
+    getTasks(){
+        return this.tasks
     }
 
-    createTask(){
-        return 'creando tarea';
+    createTask(task: any){
+        console.log(task)
+        this.tasks.push(task);
+        return task
     }
     updateTask(){
         return 'actualizando tarea';
