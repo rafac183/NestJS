@@ -15,6 +15,12 @@ async function bootstrap() {
     .build();
   const documentFactory = () => SwaggerModule.createDocument(app, config);
   SwaggerModule.setup('api', app, documentFactory);
+
+  app.enableCors({
+    //Que dominio tiene permitido peddir cosas en nuestro backend
+    //origin: 'http://localhost:3000'
+  })
+  
   await app.listen(process.env.PORT ?? 3000);
 }
 bootstrap();
