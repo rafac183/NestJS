@@ -1,6 +1,7 @@
-import { Controller, Get, HttpCode, Param, ParseBoolPipe, ParseIntPipe, Query, Req, Res } from '@nestjs/common';
+import { Controller, Get, HttpCode, Param, ParseBoolPipe, ParseIntPipe, Query, Req, Res, UseGuards } from '@nestjs/common';
 import type { Request, Response } from 'express';
 import { ValidateUserPipe } from './pipe/validate-user/validate-user.pipe';
+import { AuthGuard } from './guards/auth/auth.guard';
 
 @Controller()
 export class HelloController {
@@ -35,12 +36,14 @@ export class HelloController {
     }
 
     @Get('active/:status')
+    @UseGuards(AuthGuard)
     isUserActive(@Param('status', ParseBoolPipe) status: boolean){
         console.log(typeof status)
         return status
     }
 
     @Get('greed')
+    @UseGuards(AuthGuard)
     greed(@Query(ValidateUserPipe) query: {name: string, age: number}){
         console.log(typeof query.name)
         console.log(typeof query.age)
