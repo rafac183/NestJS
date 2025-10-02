@@ -3,9 +3,9 @@ import type { Request, Response } from 'express';
 import { ValidateUserPipe } from './pipe/validate-user/validate-user.pipe';
 import { AuthGuard } from './guards/auth/auth.guard';
 
-@Controller()
+@Controller('/hello')
 export class HelloController {
-    @Get('/hello')
+    @Get('/')
     index(@Req() request: Request, @Res() response: Response){
         console.log(request.url)
         response.status(400).json({

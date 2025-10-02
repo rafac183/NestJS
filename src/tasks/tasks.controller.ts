@@ -2,6 +2,7 @@ import { Body, Controller, Delete, Get, Param, Patch, Post, Query, UsePipes, Val
 import { TasksService } from './tasks.service';
 import type { CreateTaskDto } from './dto/create-task.dto';
 import type { UpdateTaskDto } from './dto/update-task.dto';
+import { ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
 
 @Controller('/tasks')
 export class TasksController {
@@ -11,6 +12,9 @@ export class TasksController {
         this.tasksService = tasksService;
     }
     @Get()
+    @ApiOperation({summary: 'Get All Tasks'})
+    @ApiResponse({status: 200, description: 'Return all Tasks'})
+    @ApiResponse({status: 400, description: 'Forbiden'})
     getAllTasks(@Query() query: any){
         console.log(query)
         return this.tasksService.getTasks();

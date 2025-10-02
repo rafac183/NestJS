@@ -1,29 +1,15 @@
 import { Injectable } from '@nestjs/common';
 import { CreateUserDto } from './dto/create-user.dto';
+import { PrismaService } from '../prisma.service';
 
 @Injectable()
 export class UsersService {
-    private users: any = [
-        {
-            id: 1,
-            name: 'Jonh Doe',
-            phone: '124'
-        },
-        {
-            id: 2,
-            name: 'Jane Doe',
-            phone: '125'
-        }
-    ]
+    constructor(private prisma: PrismaService) {}
     getUsers(){
-        return this.users;
+        return this.prisma.userss.findMany();
     }
 
     createUser(user: CreateUserDto){
-        this.users.push(user)
-        return {
-            id: this.users.length + 1,
-            ...user
-        }
+        return this.prisma.userss.create({data:user})
     }
 }
